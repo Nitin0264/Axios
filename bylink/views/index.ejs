@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axios + Express Practice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result-container {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 400px;
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Express & Axios Data Fetcher</h1>
+    <button id="fetch-btn">Get Data</button>
+
+    <div id="result-container">
+        <h3>Data Received:</h3>
+        <pre id="data-output"></pre>
+    </div>
+
+    <script>
+        document.getElementById('fetch-btn').addEventListener('click', async () => {
+            const container = document.getElementById('result-container');
+            const output = document.getElementById('data-output');
+            
+            try {
+                // Call your internal Express API route
+                const res = await fetch('/api/fetch-data');
+                const data = await res.json();
+                
+                // Display the data beautifully on screen
+                output.textContent = JSON.stringify(data, null, 2);
+                container.style.display = 'block';
+            } catch (error) {
+                output.textContent = 'Error displaying data.';
+                container.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>
